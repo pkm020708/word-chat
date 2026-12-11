@@ -174,12 +174,6 @@ function onlineCount(room) {
   return new Set([...room.clients].map((c) => c.cid)).size;
 }
 
-const KST = 9 * 3600e3;
-const dayKey = (t) => new Date(t + KST).toISOString().slice(0, 10);
-function headingFor(t) {
-  const d = new Date(t + KST);
-  return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
-}
 
 // ---------- 정적 파일 ----------
 const MIME = {
@@ -291,9 +285,7 @@ const server = http.createServer(async (req, res) => {
         if (room.messages.some((x) => x.id === msgId)) return sendJson(res, 200, { ok: true, dup: true });
 
         const now = Date.now();
-        const last = room.messages[room.messages.length - 1];
         const msg = { id: msgId, text, bullet: bulletFor(room, body.cid, body.bullet), ts: now };
-        if (!last || dayKey(last.ts) !== dayKey(now)) msg.sectionHeading = headingFor(now);
 
         room.messages.push(msg);
         if (room.messages.length > MAX_MESSAGES) room.messages.splice(0, room.messages.length - MAX_MESSAGES);
@@ -318,17 +310,10 @@ const server = http.createServer(async (req, res) => {
               text: x.text,
               bullet: typeof x.bullet === 'string' ? x.bullet : '○',
               ts: x.ts,
-              ...(x.sectionHeading ? { sectionHeading: String(x.sectionHeading) } : {}),
             }));
           if (add.length) {
             room.messages = room.messages.concat(add).sort((a, b) => a.ts - b.ts);
-            // 날짜 소제목 다시 계산
-            let prev = null;
-            for (const x of room.messages) {
-              if (!prev || dayKey(prev.ts) !== dayKey(x.ts)) x.sectionHeading = headingFor(x.ts);
-              else delete x.sectionHeading;
-              prev = x;
-            }
+            for (const x of room.messages) delete x.sectionHeading;
             if (room.messages.length > MAX_MESSAGES) room.messages.splice(0, room.messages.length - MAX_MESSAGES);
             room.updatedAt = Date.now();
             scheduleSave();
