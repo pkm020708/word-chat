@@ -1,0 +1,13 @@
+{
+  "name": "word-chat",
+  "version": "1.0.0",
+  "description": "MS Word 문서 화면으로 위장한 실시간 채팅",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
