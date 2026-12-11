@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>문서1 - 호환성 모드 - Word</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%232b579a'/><text x='3.5' y='12' font-size='11' fill='white' font-weight='bold' font-family='Arial'>W</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 상단 제목 표시줄 -->
+  <header class="titlebar">
+    <div class="tb-left">
+      <button class="tb-waffle" id="btn-home" title="홈" aria-label="홈">
+        <svg viewBox="0 0 16 16" width="16" height="16"><g fill="#fff"><rect x="1" y="1" width="3" height="3"/><rect x="6.5" y="1" width="3" height="3"/><rect x="12" y="1" width="3" height="3"/><rect x="1" y="6.5" width="3" height="3"/><rect x="6.5" y="6.5" width="3" height="3"/><rect x="12" y="6.5" width="3" height="3"/><rect x="1" y="12" width="3" height="3"/><rect x="6.5" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></g></svg>
+      </button>
+      <span class="tb-app">Word</span>
+      <span class="tb-sep">|</span>
+      <span class="tb-docname" id="doc-title">문서1</span>
+      <span class="tb-saved" id="save-state">· 저장됨</span>
+    </div>
+    <div class="tb-search">
+      <svg viewBox="0 0 16 16" width="14" height="14"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="#555" stroke-width="1.5"/><line x1="10" y1="10" x2="14" y2="14" stroke="#555" stroke-width="1.5"/></svg>
+      <span>검색(Alt + Q)</span>
+    </div>
+    <div class="tb-right">
+      <span class="tb-online" id="online-indicator" title="현재 이 문서를 보고 있는 사람">
+        <span class="dot"></span><span id="online-count">1</span>명 편집 중
+      </span>
+      <div class="tb-avatar">ME</div>
+    </div>
+  </header>
+
+  <!-- ===== 홈 화면 (파일 목록) ===== -->
+  <main id="home-screen" class="screen active">
+    <section class="home-new">
+      <h2>새로 만들기</h2>
+      <div class="templates">
+        <button class="tpl" id="new-doc-card">
+          <div class="tpl-thumb blank"></div>
+          <div class="tpl-name">새 문서</div>
+        </button>
+        <div class="tpl fake">
+          <div class="tpl-thumb lines"></div>
+          <div class="tpl-name">보고서 서식</div>
+        </div>
+        <div class="tpl fake">
+          <div class="tpl-thumb letter"></div>
+          <div class="tpl-name">공문 서식</div>
+        </div>
+        <div class="tpl fake">
+          <div class="tpl-thumb resume"></div>
+          <div class="tpl-name">회의록</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-list">
+      <div class="list-tabs">
+        <span class="active">최근 항목</span><span>고정됨</span><span>나와 공유</span>
+      </div>
+      <div class="list-head">
+        <span class="c-name">이름</span><span class="c-date">수정한 날짜</span>
+      </div>
+      <div id="room-list"></div>
+      <div class="open-link">
+        <input id="open-input" type="text" placeholder="공유받은 링크 붙여넣기" autocomplete="off">
+        <button id="open-btn">열기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 문서(채팅) 화면 ===== -->
+  <main id="chat-screen" class="screen">
+    <nav class="ribbon-tabs">
+      <span class="ribbon-tab" data-act="home">파일</span>
+      <span class="ribbon-tab active">홈</span>
+      <span class="ribbon-tab">삽입</span>
+      <span class="ribbon-tab">그리기</span>
+      <span class="ribbon-tab">디자인</span>
+      <span class="ribbon-tab">레이아웃</span>
+      <span class="ribbon-tab">참조</span>
+      <span class="ribbon-tab">검토</span>
+      <span class="ribbon-tab">보기</span>
+      <span class="ribbon-spacer"></span>
+      <button class="ribbon-share" id="btn-share">
+        <svg viewBox="0 0 16 16" width="14" height="14"><path d="M10 2l4 4-4 4V7.5C6 7.5 3.5 9 2 12c.5-4 3-7 8-7.5V2z" fill="#fff"/></svg>
+        공유
+      </button>
+    </nav>
+    <div class="ribbon">
+      <div class="rg">
+        <div class="rg-body"><div class="big-btn">📋<span>붙여넣기</span></div></div>
+        <div class="rg-label">클립보드</div>
+      </div>
+      <div class="rg">
+        <div class="rg-body col">
+          <div class="row">
+            <div class="fake-select w120">맑은 고딕 (본문)</div>
+            <div class="fake-select w40">10</div>
+          </div>
+          <div class="row icons">
+            <b>가</b><i>가</i><u>가</u><s>가</s><span>x₂</span><span>x²</span>
+            <span class="hl">가</span><span class="fc">가</span>
+          </div>
+        </div>
+        <div class="rg-label">글꼴</div>
+      </div>
+      <div class="rg">
+        <div class="rg-body col">
+          <div class="row icons"><span>☰</span><span>⋮☰</span><span>⇤</span><span>⇥</span><span>¶</span></div>
+          <div class="row icons"><span>≡</span><span>≣</span><span>≡</span><span>☰</span><span>↕</span></div>
+        </div>
+        <div class="rg-label">단락</div>
+      </div>
+      <div class="rg styles">
+        <div class="rg-body">
+          <div class="style-box"><span class="s-normal">가나다AaBb</span><small>표준</small></div>
+          <div class="style-box"><span class="s-nosp">가나다AaBb</span><small>간격 없음</small></div>
+          <div class="style-box"><span class="s-h1">가나다Aa</span><small>제목 1</small></div>
+          <div class="style-box"><span class="s-h2">가나다Aa</span><small>제목 2</small></div>
+        </div>
+        <div class="rg-label">스타일</div>
+      </div>
+    </div>
+
+    <div class="document-area" id="document-area">
+      <div id="pages-container"></div>
+    </div>
+  </main>
+
+  <!-- 하단 상태 표시줄 -->
+  <footer class="statusbar">
+    <span id="page-count">1/1 페이지</span>
+    <span id="word-count">0개 단어</span>
+    <span>한국어</span>
+    <span class="sb-spacer"></span>
+    <span>디스플레이 설정</span>
+    <span class="zoom">− <span class="zoom-bar"><span></span></span> + &nbsp;100%</span>
+  </footer>
+
+  <!-- 새 문서 대화상자 -->
+  <div class="modal" id="new-room-modal" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="dlg-title">새 문서 만들기</div>
+      <label for="room-name-input">파일 이름</label>
+      <input id="room-name-input" type="text" placeholder="새 문서.docx" maxlength="80" autocomplete="off">
+      <div class="dlg-btns">
+        <button class="primary" id="modal-create">만들기</button>
+        <button id="modal-cancel">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공유 대화상자 -->
+  <div class="modal" id="share-modal" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="dlg-title">문서 공유</div>
+      <p class="dlg-desc">아래 링크를 복사하여 공유하세요. 링크가 있는 사람은 누구나 이 문서를 볼 수 있습니다.</p>
+      <input id="share-link" type="text" readonly>
+      <div class="dlg-btns">
+        <button class="primary" id="share-copy">복사</button>
+        <button id="share-close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
