@@ -136,7 +136,7 @@ button.tpl:hover .tpl-thumb { border-color: #2b579a; box-shadow: 0 0 0 1px #2b57
 .document-page {
   width: 794px; height: 1123px; /* A4 @96dpi */
   background: #fff; box-shadow: 0 0 0 1px #e1dfdd, 0 2px 6px rgba(0,0,0,.08);
-  padding: 96px 96px; flex-shrink: 0;
+  padding: var(--page-margin, 24px); flex-shrink: 0;
 }
 .page-content {
   height: 100%;

@@ -374,12 +374,6 @@
 
   function buildNodes(msg) {
     const nodes = [];
-    if (msg.sectionHeading) {
-      const h = document.createElement('div');
-      h.className = 'msg-section-heading';
-      h.textContent = msg.sectionHeading;
-      nodes.push(h);
-    }
     const line = document.createElement('div');
     line.className = 'msg-line';
     line.innerHTML = lineHtml(msg);
@@ -414,7 +408,42 @@
     return content.clientHeight > 0 && box.scrollHeight > content.clientHeight;
   }
 
+  // ---------- 페이지 여백 ----------
+  // 대화 길이와 상관없이 항상 좁은 여백을 씀 (24px ≈ 0.6cm, Word 좁게=48px)
+  // (예전처럼 길이에 따라 줄어들게 하려면 MARGIN_MAX 를 96 으로 바꾸면 됨)
+  const PAGE_WIDTH = 794;
+  const MARGIN_MAX = 24;
+  const MARGIN_MIN = 24;
+  const LINE_EXTRA = 20 + 14 + 10 + 6; // 들여쓰기 + 글머리 기호 + 간격 + 여유
+  let currentMargin = MARGIN_MIN;
+  const measureCtx = document.createElement('canvas').getContext('2d');
+  const plain = document.createElement('div');
+
+  function textWidth(msg) {
+    plain.innerHTML = msg.text; // HTML 태그는 빼고 보이는 글자만 잼
+    measureCtx.font = "13.33px '맑은 고딕', 'Malgun Gothic', sans-serif";
+    return measureCtx.measureText(plain.textContent).width;
+  }
+
+  function computeMargin() {
+    if (window.innerWidth <= 860) return 96; // 모바일 화면은 CSS 여백 그대로
+    let longest = 0;
+    for (const m of messages) longest = Math.max(longest, textWidth(m));
+    const need = longest + LINE_EXTRA;
+    const m = Math.floor((PAGE_WIDTH - need) / 2);
+    return Math.max(MARGIN_MIN, Math.min(MARGIN_MAX, m));
+  }
+
+  function applyMargin() {
+    const m = computeMargin();
+    const changed = m !== currentMargin;
+    currentMargin = m;
+    document.documentElement.style.setProperty('--page-margin', m + 'px');
+    return changed;
+  }
+
   function renderAllPages() {
+    applyMargin();
     const old = $('chat-input');
     const saved = old ? old.value : '';
     const hadFocus = old && document.activeElement === old;
@@ -442,6 +471,12 @@
 
   function appendMessage(msg) {
     messages.push(msg);
+    // 여백이 바뀌면 페이지 나눔을 처음부터 다시
+    if (applyMargin()) {
+      renderAllPages();
+      scrollToInput(true);
+      return;
+    }
     const input = $('input-line');
     if (!input) return renderAllPages();
     let box = input.parentElement;
